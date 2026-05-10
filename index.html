@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Hotel Website</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #ffffff;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ================= NAVBAR ================= */
+
+    .navbar {
+      width: 100%;
+      background: #07182f;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 6%;
+      min-height: 75px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      color: white;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 300;
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 5px;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      color: white;
+      padding: 14px 22px;
+      display: block;
+      transition: 0.3s;
+      font-size: 16px;
+    }
+
+    .nav-links li a:hover,
+    .nav-links .active {
+      background: #bb8c55;
+    }
+
+    /* ================= HERO SECTION ================= */
+
+    .hero {
+      width: 100%;
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+        url('https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2070&auto=format&fit=crop')
+        center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 120px 20px 80px;
+    }
+
+    .hero-content {
+      width: 100%;
+      max-width: 1000px;
+      color: white;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(42px, 8vw, 90px);
+      margin-bottom: 25px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .hero-content h1 span {
+      color: #bb8c55;
+    }
+
+    .hero-content p {
+      font-size: clamp(16px, 2.5vw, 32px);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 900px;
+      margin-inline: auto;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #07182f;
+      color: white;
+      text-decoration: none;
+      padding: 16px 35px;
+      font-size: clamp(15px, 2vw, 20px);
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #bb8c55;
+    }
+
+    /* ================= HISTORY SECTION ================= */
+
+    .history {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      min-height: 650px;
+    }
+
+    .history-image {
+      flex: 1 1 500px;
+      min-height: 500px;
+      background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url('https://i.podnews.network/r/t/600/25317-acf8a482.jpeg')
+        center/cover no-repeat;
+    }
+
+    .history-content {
+      flex: 1 1 500px;
+      background: #07182f;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 80px 6%;
+    }
+
+    .history-content h2 {
+      font-size: clamp(36px, 6vw, 70px);
+      line-height: 1.1;
+      margin-bottom: 25px;
+      font-weight: 800;
+      max-width: 700px;
+    }
+
+    .history-content h2 span {
+      color: #bb8c55;
+    }
+
+    .history-content p {
+      max-width: 650px;
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.9;
+      margin-bottom: 35px;
+    }
+
+    .history-btn {
+      display: inline-block;
+      background: white;
+      color: #07182f;
+      text-decoration: none;
+      padding: 16px 35px;
+      transition: 0.3s;
+      font-size: 16px;
+    }
+
+    .history-btn:hover {
+      background: #bb8c55;
+      color: white;
+    }
+
+    /* ================= FEATURES SECTION ================= */
+
+    .container {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 60px 30px;
+      min-height: 500px;
+    }
+
+    .light {
+      background: #f4f1f1;
+    }
+
+    .brown {
+      background: #bb8c55;
+    }
+
+    .icon {
+      font-size: clamp(50px, 6vw, 80px);
+      margin-bottom: 30px;
+      color: #07182f;
+    }
+
+    .card h2 {
+      font-size: clamp(36px, 5vw, 64px);
+      color: #07182f;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 30px;
+    }
+
+    .card p {
+      font-size: clamp(15px, 2vw, 18px);
+      color: #07182f;
+      max-width: 320px;
+      line-height: 1.7;
+    }
+
+    /* ================= TABLETS ================= */
+
+    @media (max-width: 992px) {
+
+      .navbar {
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero {
+        padding-top: 160px;
+      }
+
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        min-height: auto;
+      }
+    }
+
+    /* ================= MOBILE ================= */
+
+    @media (max-width: 600px) {
+
+      .navbar {
+        padding: 15px;
+      }
+
+      .logo {
+        font-size: 30px;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 0;
+      }
+
+      .nav-links li a {
+        padding: 12px 14px;
+        font-size: 14px;
+      }
+
+      .hero {
+        min-height: 90vh;
+        padding: 150px 15px 60px;
+      }
+
+      .hero-content p {
+        line-height: 1.8;
+      }
+
+      .history-image {
+        min-height: 320px;
+      }
+
+      .history-content {
+        padding: 60px 20px;
+      }
+
+      .card {
+        padding: 60px 20px;
+      }
+
+      .btn,
+      .history-btn {
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+
+    <div class="logo">BH</div>
+
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1><span>Enjoy</span> Your Stay</h1>
+
+      <p>
+        Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+        Veritatis natus earum magni, repellendus eius voluptates.
+      </p>
+
+      <a href="#" class="btn">About Our Hotel</a>
+
+    </div>
+
+  </section>
+
+  <!-- HISTORY SECTION -->
+  <section class="history">
+
+    <div class="history-image"></div>
+
+    <div class="history-content">
+
+      <h2><span>The History</span> Of Our Hotel</h2>
+
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit.
+        Voluptatum reprehenderit corporis at fugiat distinctio deserunt,
+        quibusdam delectus, architecto deleniti mollitia ipsum culpa ipsam
+        magni praesentium iure temporibus dignissimos, optio quas.
+      </p>
+
+      <a href="#" class="history-btn">Read More</a>
+
+    </div>
+
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="container">
+
+    <div class="card light">
+
+      <div class="icon">🏨</div>
+
+      <h2>Great<br>Location</h2>
+
+      <p>
+        Lorem ipsum, dolor sit amet consectetur adipisicing elit.
+        Iure, iusto.
+      </p>
+
+    </div>
+
+    <div class="card brown">
+
+      <div class="icon">🏛️</div>
+
+      <h2>Luxury Place</h2>
+
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit.
+        Totam, dolorum.
+      </p>
+
+    </div>
+
+    <div class="card light">
+
+      <div class="icon">🍴</div>
+
+      <h2>Great Food</h2>
+
+      <p>
+        Lorem ipsum dolor, sit amet consectetur adipisicing elit.
+        Voluptate, praesentium.
+      </p>
+
+    </div>
+
+  </section>
+
+</body>
+</html>
